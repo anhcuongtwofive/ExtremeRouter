@@ -9,6 +9,9 @@ export const MITM_TOOLS = {
     configType: "mitm",
     mitmDomain: "daily-cloudcode-pa.googleapis.com",
     modelAliases: [
+      "gemini-4-hydrogen-sonar",
+      "claude-opus-5-5-high", "claude-opus-5-5-medium", "claude-opus-5-5-low",
+      "claude-sonnet-5-5-high", "claude-sonnet-5-5-medium", "claude-sonnet-5-5-low",
       "gemini-3.8-flash-high", "gemini-3.8-flash-medium", "gemini-3.8-flash-low", "gemini-3.8-flash",
       "gemini-3.7-flash-high", "gemini-3.7-flash-medium", "gemini-3.7-flash-low",
       "gemini-3.6-flash-high", "gemini-3.6-flash-medium", "gemini-3.6-flash-low",
@@ -19,6 +22,13 @@ export const MITM_TOOLS = {
     defaultModels: [
       // Keep gemini-3.5-flash-low first: live AG agent loop still sends it as Default.
       { id: "gemini-3.5-flash-low", name: "Gemini 3.5 Flash (Medium) / Default", alias: "gemini-3.5-flash-low" },
+      { id: "gemini-4-hydrogen-sonar", name: "Gemini 4 Hydrogen (Sonar)", alias: "gemini-4-hydrogen-sonar" },
+      { id: "claude-opus-5-5-high", name: "Claude Opus 5.5 (High)", alias: "claude-opus-5-5-high" },
+      { id: "claude-opus-5-5-medium", name: "Claude Opus 5.5 (Medium)", alias: "claude-opus-5-5-medium" },
+      { id: "claude-opus-5-5-low", name: "Claude Opus 5.5 (Low)", alias: "claude-opus-5-5-low" },
+      { id: "claude-sonnet-5-5-high", name: "Claude Sonnet 5.5 (High)", alias: "claude-sonnet-5-5-high" },
+      { id: "claude-sonnet-5-5-medium", name: "Claude Sonnet 5.5 (Medium)", alias: "claude-sonnet-5-5-medium" },
+      { id: "claude-sonnet-5-5-low", name: "Claude Sonnet 5.5 (Low)", alias: "claude-sonnet-5-5-low" },
       { id: "gemini-3.8-flash-high", name: "Gemini 3.8 Flash (High)", alias: "gemini-3.8-flash-high" },
       { id: "gemini-3.8-flash-medium", name: "Gemini 3.8 Flash (Medium)", alias: "gemini-3.8-flash-medium" },
       { id: "gemini-3.8-flash-low", name: "Gemini 3.8 Flash (Low)", alias: "gemini-3.8-flash-low" },

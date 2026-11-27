@@ -273,6 +273,17 @@ if (fs.existsSync(updaterSrc)) {
   console.log("⏭️  No updater files found\n");
 }
 
+// Step 7c: Copy modelCatalog worker + normalize helper (spawned off-thread via Worker)
+console.log("7️⃣ c Copying modelCatalog worker files...");
+const modelCatalogSrc = path.join(appDir, "src", "lib", "modelCatalog");
+const modelCatalogDest = path.join(cliAppDir, "src", "lib", "modelCatalog");
+if (fs.existsSync(modelCatalogSrc)) {
+  copyRecursive(modelCatalogSrc, modelCatalogDest);
+  console.log("✅ Copied modelCatalog files\n");
+} else {
+  console.log("⏭️  No modelCatalog files found\n");
+}
+
 // Step 8: Build MITM server (config driven - see app/cli/scripts/buildMitm.js)
 console.log("8️⃣  Building MITM server...");
 try {

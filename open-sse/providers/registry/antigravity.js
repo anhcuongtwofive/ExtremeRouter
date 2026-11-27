@@ -37,7 +37,7 @@ export default {
     ],
     format: "antigravity",
     headers: {
-      "User-Agent": "antigravity/1.107.0 darwin/arm64",
+      "User-Agent": `antigravity/2.5.5 ${platform()}/${arch()}`,
     },
     retry: {
       "429": {
@@ -59,6 +59,15 @@ export default {
     clientSecret: ANTIGRAVITY_OAUTH_CLIENT.clientSecret,
   },
   models: [
+    { id: "gemini-4-hydrogen-sonar", name: "Gemini 4 Hydrogen (Sonar)" },
+    { id: "claude-opus-5-5-high", name: "Claude Opus 5.5 (High)" },
+    { id: "claude-opus-5-5-medium", name: "Claude Opus 5.5 (Medium)" },
+    { id: "claude-opus-5-5-low", name: "Claude Opus 5.5 (Low)" },
+    { id: "claude-sonnet-5-5-high", name: "Claude Sonnet 5.5 (High)" },
+    { id: "claude-sonnet-5-5-medium", name: "Claude Sonnet 5.5 (Medium)" },
+    { id: "claude-sonnet-5-5-low", name: "Claude Sonnet 5.5 (Low)" },
+    { id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash Lite" },
+    { id: "gemini-3.1-flash-lite", name: "Gemini 3.1 Flash Lite" },
     // Tiered Gemini 3.8 Flash. Same upstream contract as 3.7/3.6: the wire sends
     // the single plain tiered id (gemini-3.8-flash-tiered); the (high)/(medium)/
     // (low) tier only drives router-side pricing/UX. Sending a parenthesized id

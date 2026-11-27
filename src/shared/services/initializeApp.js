@@ -27,7 +27,9 @@ import { startBackgroundTokenRefresh } from "@/sse/services/backgroundTokenRefre
       const thisFile = fileURLToPath(import.meta.url);
       const appSrc = dirname(dirname(thisFile));
       const candidate = join(appSrc, "mitm", "server.js");
+      const fallback = join(process.cwd(), "src", "mitm", "server.js");
       if (existsSync(candidate)) process.env.MITM_SERVER_PATH = candidate;
+      else if (existsSync(fallback)) process.env.MITM_SERVER_PATH = fallback;
     } catch { /* ignore */ }
   }
   try { initDbHooks(getSettings, updateSettings); } catch { /* ignore */ }

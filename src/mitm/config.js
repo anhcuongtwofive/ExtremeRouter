@@ -45,6 +45,13 @@ const MODEL_SYNONYMS = {
     "gemini-3.6-flash-high": "gemini-3.6-flash-high",
     "gemini-3.6-flash-medium": "gemini-3.6-flash-medium",
     "gemini-3.6-flash-low": "gemini-3.6-flash-low",
+    "gemini-4-hydrogen-sonar": "gemini-4-hydrogen-sonar",
+    "claude-opus-5-5-high": "claude-opus-5-5-high",
+    "claude-opus-5-5-medium": "claude-opus-5-5-medium",
+    "claude-opus-5-5-low": "claude-opus-5-5-low",
+    "claude-sonnet-5-5-high": "claude-sonnet-5-5-high",
+    "claude-sonnet-5-5-medium": "claude-sonnet-5-5-medium",
+    "claude-sonnet-5-5-low": "claude-sonnet-5-5-low",
     "gemini-3.8-flash-high": "gemini-3.8-flash-high",
     "gemini-3.8-flash-medium": "gemini-3.8-flash-medium",
     "gemini-3.8-flash-low": "gemini-3.8-flash-low",
@@ -58,6 +65,9 @@ const MODEL_SYNONYMS = {
 // Order matters: more specific patterns first. Catches AG renamed variants (e.g. gemini-pro-agent)
 const MODEL_PATTERNS = {
   antigravity: [
+    { match: /gemini.*4.*hydrogen|hydrogen/i,                       alias: "gemini-4-hydrogen-sonar" },
+    { match: /opus.*5/i,                                           alias: "claude-opus-5-5-high" },
+    { match: /sonnet.*5/i,                                         alias: "claude-sonnet-5-5-high" },
     { match: /flash.*extra.*low|extra.*low.*flash|flash.*low|low.*flash/i, alias: "gemini-3.5-flash-extra-low" },
     { match: /flash.*medium|medium.*flash/i,                       alias: "gemini-3.5-flash-low" },
     { match: /flash.*agent|agent.*flash|flash/i,                   alias: "gemini-3-flash-agent" },

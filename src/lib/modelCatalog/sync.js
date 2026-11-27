@@ -9,6 +9,7 @@
 // that off-loop and writes a small validated delta snapshot; this module only
 // spawns the worker and loads the small file into memory afterwards.
 
+import fs from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
 import { fileURLToPath } from "node:url";
@@ -23,7 +24,11 @@ import {
 } from "open-sse/providers/catalogSource.js";
 import { getCapabilitiesForModel } from "open-sse/providers/capabilities.js";
 
-const WORKER_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "worker.js");
+const WORKER_FILE = (() => {
+  const fromMeta = path.join(path.dirname(fileURLToPath(import.meta.url)), "worker.js");
+  if (fs.existsSync(fromMeta)) return fromMeta;
+  return path.join(process.cwd(), "src", "lib", "modelCatalog", "worker.js");
+})();
 
 const state = {
   running: false,
